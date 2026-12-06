@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juliana Pet Sitter | Cuidado responsável para seu pet</title>
+  <meta name="description" content="Cuidado domiciliar para cães, gatos e outros pets em São Paulo. Visitas, passeios e atualizações pelo WhatsApp com Juliana Pet Sitter.">
+  <meta name="theme-color" content="#24483d">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pink: #fff0f5;
+      --pink-soft: #ffe4ec;
+      --pink-mid: #f8bbd0;
+      --pink-accent: #ec407a;
+      --bordeaux: #4a0414;
+      --bordeaux-light: #6d1025;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --white: #ffffff;
+      --whatsapp: #25d366;
+      --instagram: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --shadow: 0 12px 30px rgba(74, 4, 20, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-pink);
+      color: var(--bordeaux);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Fundo xadrez suave inspirado na identidade visual */
+    .gingham-bg {
+      background-color: #fff6f9;
+      background-image:
+        linear-gradient(90deg, rgba(248, 187, 208, 0.25) 50%, transparent 50%),
+        linear-gradient(rgba(248, 187, 208, 0.25) 50%, transparent 50%);
+      background-size: 36px 36px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* HEADER / NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 240, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 12px 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* LOGO JULIANA PET SITTER */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--bordeaux);
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-mid));
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--bordeaux);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--pink-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--bordeaux);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* BOTÕES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-instagram {
+      background: var(--instagram);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(220, 39, 67, 0.3);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 64px 0 80px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--gold);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bordeaux);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      line-height: 1.15;
+      color: var(--bordeaux);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--pink-accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #5c2735;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(74, 4, 20, 0.2);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--bordeaux);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: #6d3544;
+    }
+
+    /* MOLDURA DA FOTO */
+    .hero-photo-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 32px;
+      padding: 12px;
+      background: var(--white);
+      border: 3px double var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 22px;
+      display: block;
+      background-color: #fff0f5;
+    }
+
+    .floating-tag {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bordeaux);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(74, 4, 20, 0.25);
+    }
+
+    /* SEÇÕES GERAIS */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      color: var(--bordeaux);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: #6d3544;
+      font-size: 1.02rem;
+    }
+
+    /* CARDS DE SERVIÇOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 30px 24px;
+      border: 1px solid rgba(248, 187, 208, 0.8);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--bordeaux);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: #5c2735;
+    }
+
+    /* COMO FUNCIONA */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 28px;
+      border-left: 5px solid var(--pink-accent);
+      box-shadow: var(--shadow);
+    }
+
+    .step-number {
+      display: inline-block;
+      background: var(--bordeaux);
+      color: var(--gold-light);
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    /* SIMULADOR DE AGENDAMENTO */
+    .booking-box {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 40px;
+      border: 2px solid var(--pink-mid);
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--bordeaux);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-mid);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      color: var(--bordeaux);
+      background: #fff9fb;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--pink-accent);
+    }
+
+    /* FORMAS DE PAGAMENTO */
+    .payment-section {
+      border-radius: 32px;
+      padding: 50px 30px;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .payment-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--bordeaux);
+      margin-bottom: 28px;
+      line-height: 1.1;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 420px;
+      margin: 0 auto 24px;
+    }
+
+    .payment-item {
+      background: rgba(255, 240, 245, 0.95);
+      border: 1.5px solid var(--pink-mid);
+      border-radius: 18px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(74, 4, 20, 0.05);
+    }
+
+    .payment-item span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.65rem;
+      color: var(--bordeaux);
+    }
+
+    .payment-note {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--bordeaux);
+      background: var(--white);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px dashed var(--gold);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bordeaux);
+      color: var(--white);
+      padding: 50px 0 30px;
+      text-align: center;
+    }
+
+    footer h3 {
+      font-size: 1.8rem;
+      color: var(--pink-mid);
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #f8dce4;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .footer-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: #d8a7b5;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 20px;
+    }
+
+    /* BOTÕES FLUTUANTES */
+    .floating-social {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .float-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.08);
+    }
+
+
+    /* GALERIA AUTOMÁTICA DE PETS */
+    .pet-gallery-section { background: #fff9fb; }
+    .pet-carousel {
+      position: relative; max-width: 900px; margin: 0 auto;
+      background: #fff; padding: 14px; border: 2px solid var(--gold);
+      border-radius: 28px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .pet-slide { display: none; }
+    .pet-slide.active { display: block; animation: petFade .55s ease; }
+    .pet-slide img {
+      display: block; width: 100%; height: clamp(280px, 58vw, 560px);
+      object-fit: contain; background: #fff0f5; border-radius: 18px;
+    }
+    .pet-slide figcaption { text-align: center; padding: 12px 8px 4px; font-weight: 700; }
+    .pet-carousel-control {
+      position: absolute; top: 45%; transform: translateY(-50%);
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff;
+      background: rgba(74,4,20,.82); color: #fff; font-size: 1.7rem;
+      cursor: pointer; z-index: 2; display: grid; place-items: center;
+    }
+    .pet-carousel-control.prev { left: 22px; }
+    .pet-carousel-control.next { right: 22px; }
+    .pet-dots { display: flex; justify-content: center; gap: 10px; padding: 15px 0 3px; }
+    .pet-dot { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #d8b6c0; cursor: pointer; }
+    .pet-dot.active { background: var(--pink-accent); transform: scale(1.2); }
+    @keyframes petFade { from { opacity: .45; } to { opacity: 1; } }
+
+    /* Nota informativa da galeria */
+    .review-note { text-align: center; color: #6b7771; font-size: .9rem; margin-top: 14px; }
+
+    /* RESPONSIVIDADE PARA TABLETS E CELULARES */
+    img, svg { max-width: 100%; }
+    button, input, select, textarea { max-width: 100%; }
+    section { padding-top: clamp(38px, 6vw, 72px); padding-bottom: clamp(38px, 6vw, 72px); }
+
+    @media (max-width: 860px) {
+      .container { width: min(92%, 680px); }
+      .hero { padding: 42px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+      .hero p { margin-left: auto; margin-right: auto; font-size: 1rem; }
+      .hero-buttons, .hero-stats { justify-content: center; }
+      .nav-wrapper { flex-wrap: wrap; justify-content: center; }
+      .nav-links { display: flex; width: 100%; overflow-x: auto; justify-content: flex-start; gap: 18px; padding: 8px 2px 4px; scrollbar-width: thin; }
+      .nav-links li { flex: 0 0 auto; }
+      .nav-links a { font-size: .88rem; white-space: nowrap; }
+      .nav-actions { justify-content: center; }
+      .booking-box, .review-form { padding: 26px 20px; }
+      .testimonials-grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .payment-section { padding: 36px 20px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: 92%; }
+      header { padding: 9px 0; }
+      .logo-icon { width: 42px; height: 42px; }
+      .logo-text strong { font-size: 1.2rem; }
+      .logo-text span { font-size: .68rem; letter-spacing: 1.5px; }
+      .nav-wrapper { gap: 8px; }
+      .nav-links { gap: 15px; }
+      .hero { padding: 32px 0 42px; }
+      .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+      .hero p { font-size: .98rem; }
+      .hero-buttons { flex-direction: column; align-items: stretch; }
+      .hero-buttons .btn, .footer-buttons .btn { width: 100%; }
+      .hero-stats { gap: 16px; }
+      .stat-item { min-width: 42%; }
+      .testimonials-grid, .steps-grid, .form-grid { grid-template-columns: 1fr; }
+      .testimonial-card, .step-card { padding: 21px; }
+      .booking-box, .review-form { padding: 22px 16px; border-radius: 20px; }
+      .form-group input, .form-group select, .review-form textarea { width: 100%; font-size: 16px; }
+      .btn { padding: 12px 16px; font-size: .92rem; }
+      .payment-section { padding: 30px 14px; border-radius: 22px; }
+      .payment-methods { gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .footer-buttons { flex-direction: column; align-items: stretch; }
+      .floating-social { right: 12px; bottom: 12px; gap: 8px; }
+      .float-btn { width: 46px; height: 46px; }
+      .pet-carousel { width: 100%; }
+      .section-header h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); }
+      .section-header p { font-size: .95rem; }
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 1.85rem; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .82rem; }
+      .hero-stats { flex-direction: column; }
+    }
+
+
+    /* IDENTIDADE VISUAL PROFISSIONAL — acabamento final */
+    :root {
+      --bg-pink: #f7f6f0;
+      --pink-soft: #e8eee8;
+      --pink-mid: #c8d8cd;
+      --pink-accent: #bd765f;
+      --bordeaux: #24483d;
+      --bordeaux-light: #315d4e;
+      --gold: #c49a61;
+      --gold-light: #f1e5d2;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(36, 72, 61, .10);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { background: #fbfaf6; color: #243b33; font-family: 'Quicksand', sans-serif; }
+    .gingham-bg {
+      background-color: #f2f5ef;
+      background-image: radial-gradient(rgba(36,72,61,.07) .7px, transparent .7px);
+      background-size: 18px 18px;
+    }
+    header { background: rgba(251,250,246,.94); border-bottom: 1px solid rgba(36,72,61,.10); box-shadow: 0 4px 24px rgba(36,72,61,.04); }
+    .logo-icon { background: #e8eee8; border: 1px solid var(--gold); box-shadow: none; }
+    .logo-text strong { letter-spacing: -.7px; }
+    .logo-text span { color: #bd765f; }
+    .nav-links a { font-weight: 700; transition: color .2s ease; }
+    .nav-links a:hover { color: #bd765f; }
+    .btn { border-radius: 12px; padding: 13px 21px; box-shadow: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(36,72,61,.13); }
+    .btn-whatsapp { background: #238b62; box-shadow: 0 7px 18px rgba(35,139,98,.18); }
+    .btn-instagram { background: linear-gradient(120deg,#a95b50,#c47b62); box-shadow: 0 7px 18px rgba(169,91,80,.16); }
+    .hero { padding: clamp(54px, 7vw, 92px) 0 clamp(64px, 8vw, 104px); }
+    .hero-grid { gap: clamp(34px, 6vw, 76px); }
+    .badge { background: #fff; border: 1px solid #d8c6a9; color: #315d4e; box-shadow: 0 5px 18px rgba(36,72,61,.05); border-radius: 8px; letter-spacing: .02em; }
+    .hero h1 { color: #24483d; letter-spacing: -1.6px; font-size: clamp(2.55rem, 5vw, 4.35rem); line-height: 1.06; }
+    .hero h1 span { color: #bd765f; }
+    .hero p { color: #52645b; font-size: 1.08rem; line-height: 1.85; }
+    .hero-stats { border-top: 1px solid rgba(36,72,61,.16); gap: 22px; }
+    .stat-item strong { color: #24483d; font-size: 1.12rem; }
+    .stat-item span { color: #6c7b72; }
+    .photo-frame { max-width: 430px; padding: 10px; border: 1px solid #d8c6a9; border-radius: 26px; background: white; box-shadow: 0 24px 60px rgba(36,72,61,.16); }
+    .photo-frame img { height: 500px; border-radius: 18px; object-fit: cover; object-position: center; background: #e8eee8; }
+    .floating-tag { background: #24483d; border: 1px solid #c49a61; border-radius: 9px; box-shadow: 0 10px 25px rgba(36,72,61,.18); }
+    section { padding: clamp(58px, 7vw, 88px) 0; }
+    .section-header { margin-bottom: 42px; }
+    .section-header h2 { color: #24483d; letter-spacing: -.7px; font-size: clamp(1.9rem, 3.4vw, 2.65rem); }
+    .section-header p { color: #68786f; line-height: 1.8; }
+    .services-grid, .steps-grid { gap: 20px; }
+    .service-card, .step-card { background: #fff; border: 1px solid #e2e8e1; border-radius: 18px; padding: 28px; box-shadow: 0 9px 28px rgba(36,72,61,.055); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .service-card:hover, .step-card:hover { transform: translateY(-4px); border-color: #c49a61; box-shadow: 0 16px 36px rgba(36,72,61,.10); }
+    .service-icon { background: #edf2ec; border-radius: 14px; }
+    .service-card h3, .step-card h3 { color: #24483d; }
+    .service-card p, .step-card p { color: #63736a; line-height: 1.8; }
+    #como-funciona { background: #eef2ec !important; }
+    .step-card { border-left: 3px solid #bd765f; }
+    .step-number { background: #24483d; color: #fff; border-radius: 7px; letter-spacing: .04em; }
+    .pet-gallery-section { background: #fbfaf6; }
+    .pet-carousel { max-width: 860px; padding: 12px; border: 1px solid #d9e2d8; border-radius: 22px; box-shadow: var(--shadow); }
+    .pet-slide img { background: #eef2ec; border-radius: 14px; }
+    .pet-slide figcaption { color: #52645b; font-size: .95rem; }
+    .pet-carousel-control { background: rgba(36,72,61,.88); border: 1px solid #fff; }
+    .pet-dot { background: #c6d2c8; }
+    .pet-dot.active { background: #bd765f; }
+    #mensagens-whatsapp { background-color: #f2f5ef; }
+    #mensagens-whatsapp .step-card { display: flex; flex-direction: column; align-items: flex-start; }
+    #mensagens-whatsapp .step-card .btn { margin-top: auto; }
+    .booking-box { background: #fff; border: 1px solid #dce5dc; border-radius: 22px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 42px); }
+    .form-group label { color: #315d4e; }
+    .form-group input, .form-group select { border: 1px solid #d7e0d7; border-radius: 10px; background: #fbfcfa; color: #243b33; min-height: 48px; }
+    .form-group input:focus, .form-group select:focus { border-color: #7d9d88; box-shadow: 0 0 0 3px rgba(125,157,136,.15); }
+    #pagamento { background: #f2f5ef; }
+    .payment-section { background: #fff; border: 1px solid #dce5dc; border-radius: 22px; box-shadow: var(--shadow); }
+    .payment-title { color: #24483d; font-style: normal; }
+    .payment-item { background: #f7f9f5; border: 1px solid #e0e8df; border-radius: 12px; }
+    .payment-item span { color: #315d4e; font-family: 'Quicksand',sans-serif; font-style: normal; font-size: 1.2rem; }
+    .payment-note { border: 1px solid #e3d2b8; border-radius: 9px; color: #52645b; }
+    footer { background: #1e3c33; padding: 58px 0 28px; }
+    footer h3 { color: #f0d9b7; }
+    footer p { color: #d5e0d8; }
+    .copyright { color: #b7c9bd; }
+    .floating-social { bottom: 20px; right: 20px; }
+    .float-btn { width: 52px; height: 52px; box-shadow: 0 8px 24px rgba(22,43,36,.22); }
+    .float-btn[style*="instagram"] { background: #b96c5a !important; }
+    .float-btn[style*="whatsapp"] { background: #238b62 !important; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #c49a61; outline-offset: 3px; }
+    @media (max-width: 860px) {
+      .nav-wrapper { justify-content: space-between; }
+      .nav-links { justify-content: flex-start; }
+      .hero-grid { gap: 38px; }
+      .photo-frame { max-width: 380px; }
+      .photo-frame img { height: 420px; }
+    }
+    @media (max-width: 560px) {
+      header { padding: 10px 0 8px; }
+      .nav-wrapper { align-items: center; }
+      .nav-actions { width: 100%; }
+      .nav-actions .btn { flex: 1; }
+      .nav-links { order: 3; padding: 9px 2px 5px; border-top: 1px solid #e6ebe4; }
+      .hero { padding-top: 42px; }
+      .hero h1 { letter-spacing: -1px; }
+      .hero p { font-size: 1rem; }
+      .hero-buttons { gap: 10px; }
+      .hero-stats { gap: 14px; }
+      .stat-item { flex: 1 1 42%; }
+      .photo-frame { max-width: 330px; }
+      .photo-frame img { height: 360px; }
+      .service-card, .step-card { padding: 23px; }
+      .pet-carousel-control { width: 40px; height: 40px; }
+      .pet-carousel-control.prev { left: 16px; }
+      .pet-carousel-control.next { right: 16px; }
+      .floating-social { right: 12px; bottom: 12px; }
+      .float-btn { width: 46px; height: 46px; }
+      .footer-buttons .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+
+
+    /* PALETA ROSA-CLARO — acabamento profissional */
+    :root {
+      --bg-pink: #fff5f7;
+      --pink-soft: #fce4ea;
+      --pink-mid: #efc1ce;
+      --pink-accent: #bd7188;
+      --bordeaux: #563342;
+      --bordeaux-light: #75495b;
+      --gold: #c9a879;
+      --gold-light: #f4e7d6;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(105, 55, 75, .09);
+    }
+    body { background: #fff7f8; color: #563342; }
+    .gingham-bg {
+      background-color: #fff1f4;
+      background-image: radial-gradient(rgba(189,113,136,.10) .7px, transparent .7px);
+      background-size: 18px 18px;
+    }
+    header { background: rgba(255,247,248,.96); border-bottom: 1px solid rgba(189,113,136,.18); box-shadow: 0 4px 24px rgba(105,55,75,.045); }
+    .logo-icon { background: #fce4ea; border: 1px solid #d9b58b; }
+    .logo-text span, .nav-links a:hover, .hero h1 span { color: #bd7188; }
+    .hero h1, .section-header h2, .service-card h3, .step-card h3, .payment-title { color: #563342; }
+    .hero p, .section-header p, .service-card p, .step-card p { color: #78616b; }
+    .badge { background: #fff; border: 1px solid #ead2d9; color: #75495b; box-shadow: 0 5px 18px rgba(105,55,75,.045); }
+    .hero-stats { border-top-color: rgba(189,113,136,.20); }
+    .stat-item strong { color: #75495b; }
+    .stat-item span { color: #927d85; }
+    .photo-frame { border-color: #ead2d9; box-shadow: 0 24px 60px rgba(105,55,75,.12); }
+    .floating-tag { background: #75495b; border-color: #d9b58b; }
+    .service-card, .step-card { border-color: #f0dfe4; box-shadow: 0 9px 28px rgba(105,55,75,.05); }
+    .service-card:hover, .step-card:hover { border-color: #d9a6b5; box-shadow: 0 16px 36px rgba(105,55,75,.10); }
+    .service-icon { background: #fce8ed; }
+    #como-funciona { background: #fceef1 !important; }
+    .step-card { border-left-color: #bd7188; }
+    .step-number { background: #75495b; }
+    .pet-gallery-section { background: #fff7f8; }
+    .pet-carousel { border-color: #efdce2; }
+    .pet-slide img { background: #fceef1; }
+    .pet-carousel-control { background: rgba(117,73,91,.90); }
+    .pet-dot { background: #e5c7d0; }
+    .pet-dot.active { background: #bd7188; }
+    #mensagens-whatsapp, #pagamento { background: #fff0f3; }
+    .booking-box, .payment-section { border-color: #efdce2; }
+    .form-group label, .payment-item span { color: #75495b; }
+    .form-group input, .form-group select { border-color: #ead2d9; background: #fffafb; color: #563342; }
+    .form-group input:focus, .form-group select:focus { border-color: #bd8a9b; box-shadow: 0 0 0 3px rgba(189,113,136,.13); }
+    .payment-item { background: #fff7f8; border-color: #f0dfe4; }
+    .payment-note { border-color: #ead7c1; color: #78616b; }
+    footer { background: #563342; }
+    footer h3 { color: #f4dce3; }
+    footer p { color: #f0dfe5; }
+    .copyright { color: #d9c0ca; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline-color: #bd7188; }
+    @media (max-width: 600px) {
+      header { background: rgba(255,247,248,.98); }
+      .hero { background: #fff1f4; }
+    }
+
+
+    /* FUNDO ROSA-CLARO LISO — sem estampas ou texturas */
+    body { background: #FCE4EC !important; }
+    .gingham-bg {
+      background-color: #FCE4EC !important;
+      background-image: none !important;
+      background-size: auto !important;
+    }
+    .hero, .pet-gallery-section, #mensagens-whatsapp, #pagamento,
+    #como-funciona, section {
+      background-color: #FCE4EC;
+      background-image: none !important;
+    }
+    header { background: rgba(252, 228, 236, .97) !important; }
+    .booking-box, .payment-section, .service-card, .step-card,
+    .pet-carousel { background-color: #fff !important; }
+
+  </style>
+
+  <style id="fundo-rosa-degrade-3d">
+    /* Fundo rosa em degradê com rabiscos 3D suaves */
+    html { background: #fbe5ed; }
+    body {
+      background-color: #fbe5ed !important;
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,.78) 0%, rgba(255,235,242,.40) 34%, rgba(246,183,205,.34) 68%, rgba(255,248,251,.72) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-35 145 C35 35 120 55 112 132 S35 220 92 254 S225 235 211 155 S125 65 183 25' stroke='%23c45c86' stroke-width='17' opacity='.10'/%3E%3Cpath d='M-35 139 C35 29 120 49 112 126 S35 214 92 248 S225 229 211 149 S125 59 183 19' stroke='%23ffffff' stroke-width='6' opacity='.38'/%3E%3Cpath d='M310 560 C250 470 300 405 372 420 S450 510 485 450 S445 330 520 292' stroke='%23bd5d86' stroke-width='20' opacity='.09'/%3E%3Cpath d='M310 552 C250 462 300 397 372 412 S450 502 485 442 S445 322 520 284' stroke='%23ffffff' stroke-width='7' opacity='.36'/%3E%3Cpath d='M355 75 C405 20 470 48 456 100 S378 145 405 180 S495 192 535 145' stroke='%23d77ca0' stroke-width='13' opacity='.10'/%3E%3Cpath d='M350 300 C300 260 305 205 350 205 S415 260 390 292 S315 300 300 345' stroke='%23ffffff' stroke-width='8' opacity='.28'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 520px 520px;
+      background-attachment: fixed, fixed;
+      color: #4a2434;
+    }
+    .gingham-bg {
+      background-color: rgba(255,245,249,.52) !important;
+      background-image: none !important;
+    }
+    header { background: rgba(255,246,250,.90) !important; }
+    @media (max-width: 700px) {
+      body { background-attachment: scroll, scroll; background-size: cover, 360px 360px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <!-- Ícone SVG personalizado de Patinha + Coração -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <circle cx="6.5" cy="8.5" r="2.2" fill="#4a0414"/>
+            <circle cx="10.2" cy="5.8" r="2.2" fill="#4a0414"/>
+            <circle cx="14.5" cy="5.8" r="2.2" fill="#4a0414"/>
+            <circle cx="18" cy="8.5" r="2.2" fill="#4a0414"/>
+            <path d="M12.2 11C9.5 11 7 13.2 7 15.8C7 17.8 8.6 19 10.4 19C11.3 19 11.8 18.6 12.2 18.6C12.6 18.6 13.1 19 14 19C15.8 19 17.4 17.8 17.4 15.8C17.4 13.2 14.9 11 12.2 11Z" fill="#ec407a"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>Juliana</strong>
+          <span>Pet Sitter</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+<li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#mensagens-whatsapp">WhatsApp</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+        <li><a href="#pagamento">Pagamento</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://www.instagram.com/julinha.petsitter?dmpr=amdpeWR1ZWFwNDg1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-instagram btn-sm">
+          Instagram
+        </a>
+        <a href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Gostaria%20de%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20Pet%20Sitter." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO PRINCIPAL -->
+  <section class="hero gingham-bg">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Cuidado atencioso • Rotina respeitada • Mais tranquilidade</div>
+        <h1>Seu pet cuidado com <span>amor de família</span> no conforto do lar.</h1>
+        <p>
+          <strong>Seu pet merece o melhor! 🐾</strong><br><br>
+          Cuidado individualizado para cães, gatos e outros pets, respeitando a rotina e as necessidades de cada um.
+          Receba fotos e atualizações pelo WhatsApp durante o atendimento.
+          <br><br>Converse comigo para conhecer os serviços e consultar a disponibilidade na sua região.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Quero%20agendar%20um%20cuidado%20para%20meu%20pet." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            Chamar no WhatsApp
+          </a>
+          <a href="https://www.instagram.com/julinha.petsitter?dmpr=amdpeWR1ZWFwNDg1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+            Seguir no Instagram
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>100% Amor</strong>
+            <span>Atendimento individual</span>
+          </div>
+          <div class="stat-item">
+            <strong>Fotos & Vídeos</strong>
+            <span>Fotos e atualizações</span>
+          </div>
+          <div class="stat-item">
+            <strong>Sem Estresse</strong>
+            <span>Na rotina do seu pet</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrapper">
+        <div class="photo-frame">
+          <!-- Salve a foto na mesma pasta do index.html como foto-juliana.png (ou image_bfbe42.png) -->
+          <img src="perfil.png"Cachorrinho recebendo cuidado e atenção" loading="eager" />
+          <div class="floating-tag">🐾 Juliana Pet Sitter • São Paulo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Cuidados feitos sob medida</h2>
+        <p>Cada animalzinho tem sua própria personalidade e rotina. Meu trabalho é manter tudo exatamente como ele gosta.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏡</div>
+          <h3>Visitas Domiciliares</h3>
+          <p>Vou até a sua residência para alimentar, trocar a água, higienizar o espaço e fazer muita companhia para cães e gatos.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🦮</div>
+          <h3>Passeios Seguros</h3>
+          <p>Caminhadas tranquilas respeitando o ritmo, o horário e a energia do seu pet, sempre com total atenção e segurança.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">💊</div>
+          <h3>Medicação & Rotina</h3>
+          <p>Administração cuidadosa de medicamentos orais ou tópicos prescritos, além de atenção especial para pets idosos.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📸</div>
+          <h3>Boletim com Fotos</h3>
+          <p>Você recebe fotos, vídeos e atualizações pelo WhatsApp em todas as visitas para matar a saudade com tranquilidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GALERIA DE FOTOS: TROCA AUTOMATICAMENTE -->
+  <section id="galeria" class="pet-gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Um pouco do nosso carinho 🐾</h2>
+        <p>Um pouquinho de carinho, cuidado e companhia em cada visita.</p>
+      </div>
+      <div class="pet-carousel" aria-label="Galeria de fotos dos pets">
+        <figure class="pet-slide active">
+          <img src="gato preto  e branco.png" alt="Gatinho preto e branco recebendo petisco" loading="lazy">
+          <figcaption>Carinho e atenção em cada momento</figcaption>
+        </figure>
+        <figure class="pet-slide">
+          <img src="cachorrinho pequeno.png" alt="Cachorrinho usando colar de proteção" loading="lazy">
+          <figcaption>Cuidado respeitando a rotina e as necessidades</figcaption>
+        </figure>
+        <figure class="pet-slide">
+          <img src="dando comomida para o gato.jpg" alt="Gato preto de olhos amarelos" loading="lazy">
+          <figcaption>Companhia para os nossos amigos felinos</figcaption>
+        </figure>
+        <figure class="pet-slide">
+          <img src="gato preto.png" alt="Gato branco e preto recebendo petisco" loading="lazy">
+          <figcaption>Pequenos momentos que fazem a diferença</figcaption>
+        </figure>
+        <figure class="pet-slide">
+          <img src="tartaragu.jpg" alt="Tartarugas em espaço externo" loading="lazy">
+          <figcaption>Atenção também aos outros animais</figcaption>
+        </figure>
+        <button class="pet-carousel-control prev" type="button" aria-label="Foto anterior">‹</button>
+        <button class="pet-carousel-control next" type="button" aria-label="Próxima foto">›</button>
+        <div class="pet-dots" aria-label="Selecionar foto">
+          <button class="pet-dot active" type="button" aria-label="Foto 1"></button>
+          <button class="pet-dot" type="button" aria-label="Foto 2"></button>
+          <button class="pet-dot" type="button" aria-label="Foto 3"></button>
+          <button class="pet-dot" type="button" aria-label="Foto 4"></button>
+          <button class="pet-dot" type="button" aria-label="Foto 5"></button>
+        </div>
+      </div>
+      <p class="review-note">As fotos mudam sozinhas a cada 4 segundos. Você também pode usar as setas.</p>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" style="background-color: var(--pink-soft);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Como funciona o atendimento?</h2>
+        <p>Simples, transparente e pensado para a sua tranquilidade.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">Passo 1</span>
+          <h3>Conversa Inicial</h3>
+          <p>Você me chama no WhatsApp, conta sobre o seu pet, os dias necessários e a região onde mora.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">Passo 2</span>
+          <h3>Pré-Visita Gratuita</h3>
+          <p>Agendamos um encontro antes da viagem para eu conhecer seu pet, a casa e anotar toda a rotina.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">Passo 3</span>
+          <h3>Cuidado & Updates</h3>
+          <p>Durante sua ausência, realizo as visitas combinadas e envio fotos e vídeos a cada atendimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENSAGENS PRONTAS PARA WHATSAPP -->
+  <section id="mensagens-whatsapp" class="gingham-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2>Fale comigo pelo WhatsApp</h2>
+        <p>Escolha o assunto e envie uma mensagem pronta. Você pode editar o texto antes de enviar.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>💰 Quero um orçamento</h3>
+          <p>Para consultar valores e receber uma proposta para o cuidado do seu pet.</p>
+          <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.%20Pode%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F">Pedir orçamento</a>
+        </div>
+        <div class="step-card">
+          <h3>📅 Quero agendar</h3>
+          <p>Para combinar uma data e verificar a disponibilidade de atendimento.</p>
+          <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Gostaria%20de%20verificar%20sua%20disponibilidade%20para%20agendar%20um%20atendimento%20para%20meu%20pet.">Agendar atendimento</a>
+        </div>
+        <div class="step-card">
+          <h3>🐾 Conhecer os serviços</h3>
+          <p>Para tirar dúvidas sobre visitas, passeios e como funciona o cuidado.</p>
+          <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Gostaria%20de%20conhecer%20melhor%20seus%20servi%C3%A7os%20de%20Pet%20Sitter%20e%20Dog%20Walker.">Conhecer serviços</a>
+        </div>
+        <div class="step-card">
+          <h3>📍 Consultar atendimento na minha região</h3>
+          <p>Para confirmar se o atendimento está disponível no seu bairro.</p>
+          <a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Gostaria%20de%20saber%20se%20voc%C3%AA%20atende%20na%20minha%20regi%C3%A3o.%20Meu%20bairro%20%C3%A9%3A">Consultar região</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR DE ORÇAMENTO RÁPIDO -->
+  <section id="orcamento">
+    <div class="container">
+      <div class="section-header">
+        <h2>Solicite seu orçamento rápido</h2>
+        <p>Preencha os dados abaixo para enviar uma mensagem pronta direto no meu WhatsApp.</p>
+      </div>
+
+      <div class="booking-box">
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tutorName">Seu Nome</label>
+              <input type="text" id="tutorName" placeholder="Ex: Mariana" required />
+            </div>
+
+            <div class="form-group">
+              <label for="petType">Qual é o seu pet?</label>
+              <select id="petType">
+                <option value="Cachorro(s)">Cachorro(s)</option>
+                <option value="Gato(s)">Gato(s)</option>
+                <option value="Cães e Gatos">Cães e Gatos</option>
+                <option value="Outro pet">Outro pet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceType">Serviço desejado</label>
+              <select id="serviceType">
+                <option value="Visitas Pet Sitter (1x ao dia)">Visitas Pet Sitter (1x ao dia)</option>
+                <option value="Visitas Pet Sitter (2x ao dia)">Visitas Pet Sitter (2x ao dia)</option>
+                <option value="Visitas Pet Sitter (ou mais dia)">Visitas Pet Sitter (ou mais dia)</option>
+                <option value="Passeios (Dog Walker)">Passeios (Dog Walker)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="neighborhood">Bairro / Região</label>
+              <input type="text" id="neighborhood" placeholder="Ex: Tatuapé / Mooca" required />
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%; max-width: 360px;">
+              Enviar pedido no WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAS DE PAGAMENTO -->
+  <section id="pagamento">
+    <div class="container">
+      <div class="payment-section gingham-bg">
+        <h2 class="payment-title">Formas de pagamento</h2>
+
+        <div class="payment-methods">
+          <div class="payment-item">
+            <span>Pix</span>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#00bda6">
+              <path d="M12 2L16.5 6.5L12 11L7.5 6.5L12 2ZM12 13L16.5 17.5L12 22L7.5 17.5L12 13ZM2 12L6.5 7.5L11 12L6.5 16.5L2 12ZM13 12L17.5 7.5L22 12L17.5 16.5L13 12Z"/>
+            </svg>
+          </div>
+
+          <div class="payment-item">
+            <span>Débito</span>
+            <span style="font-style: normal; font-size: 1.6rem;">💳</span>
+          </div>
+
+          <div class="payment-item">
+            <span>Crédito</span>
+            <span style="font-style: normal; font-size: 1.6rem;">💳</span>
+          </div>
+        </div>
+
+        <div class="payment-note">
+          No crédito, pode haver repasse da taxa da maquininha.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <h3>Juliana Pet Sitter</h3>
+      <p>Cuidado carinhoso, responsável e cheio de atenção para o seu melhor amigo enquanto você estiver fora.</p>
+
+      <div class="footer-buttons">
+        <a href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          WhatsApp: (11) 93743-2912
+        </a>
+        <a href="https://www.instagram.com/julinha.petsitter?dmpr=amdpeWR1ZWFwNDg1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+          @julinha.petsitter
+        </a>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> Juliana Pet Sitter • Todos os direitos reservados.
+        <span style="display:block;margin-top:10px;font-size:.9rem;"><a href="politica-de-privacidade.html" style="color:#f7dce5;text-decoration:underline;text-underline-offset:3px;">Política de Privacidade</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÕES FLUTUANTES -->
+  <div class="floating-social">
+    <a href="https://www.instagram.com/julinha.petsitter?dmpr=amdpeWR1ZWFwNDg1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="float-btn" style="background: var(--instagram);" title="Instagram">
+      <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+    </a>
+
+    <a href="https://wa.me/5511937432912?text=Ol%C3%A1%20Juliana!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20meu%20pet." target="_blank" rel="noopener noreferrer" class="float-btn" style="background: var(--whatsapp);" title="WhatsApp">
+      <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // Carrossel automático da galeria de pets
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.pet-slide'));
+      const dots = Array.from(document.querySelectorAll('.pet-dot'));
+      const prev = document.querySelector('.pet-carousel-control.prev');
+      const next = document.querySelector('.pet-carousel-control.next');
+      if (!slides.length) return;
+      let current = 0;
+      let intervalId;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+      }
+      function startAuto() {
+        clearInterval(intervalId);
+        intervalId = setInterval(() => showSlide(current + 1), 4000);
+      }
+      prev.addEventListener('click', () => { showSlide(current - 1); startAuto(); });
+      next.addEventListener('click', () => { showSlide(current + 1); startAuto(); });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); startAuto(); }));
+      const carousel = document.querySelector('.pet-carousel');
+      carousel.addEventListener('mouseenter', () => clearInterval(intervalId));
+      carousel.addEventListener('mouseleave', startAuto);
+      startAuto();
+    })();
+
+    // Atualiza o ano automaticamente no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Envio do formulário de orçamento direto para o WhatsApp
+    document.getElementById('quoteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('tutorName').value.trim();
+      const pet = document.getElementById('petType').value;
+      const servico = document.getElementById('serviceType').value;
+      const bairro = document.getElementById('neighborhood').value.trim();
+
+      const mensagem = `Olá Juliana! Me chamo *${nome}*.\n` +
+                       `Gostaria de um orçamento para Pet Sitter:\n` +
+                       `🐾 *Pet:* ${pet}\n` +
+                       `✨ *Serviço:* ${servico}\n` +
+                       `📍 *Região:* ${bairro}`;
+
+      const urlWhatsApp = `https://wa.me/5511937432912?text=${encodeURIComponent(mensagem)}`;
+      window.open(urlWhatsApp, '_blank');
+    });
+  </script>
+</body>
+</html>
+
